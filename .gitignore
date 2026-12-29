@@ -1,0 +1,7 @@
+build/
+libs/
+*.apk
+*.idsig
+*.keystore
+*.p12
+assets/mod-sign.p12

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>ANON Flex</title>
+<style>/*__CSS__*/</style>
+<script>
+(function () {
+  var dark = false;
+  try {
+    if (window.FlexNative && FlexNative.isDark) dark = String(FlexNative.isDark()) === 'true';
+  } catch (e) {}
+  if (!dark) {
+    try { dark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); } catch (e) {}
+  }
+  document.documentElement.className = dark ? 'dark' : 'light';
+})();
+</script>
+</head>
+<body>
+<div id="app">
+  <header id="top">
+    <div class="brand">
+      <span class="dot"></span>
+      <div class="brand-txt">
+        <span class="bt">ANON Flex</span>
+        <span class="sub" id="hdr-sub"></span>
+      </div>
+    </div>
+    <div class="hdr-actions">
+      <button id="btn-edit" class="edit-pill" title="editar app (snapshot + rollback)">editar app</button>
+      <button id="btn-style" class="icon-btn" title="aparência" aria-label="aparência">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h9M17 17h3"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="15" cy="17" r="2"/></svg>
+      </button>
+      <button id="btn-suite" class="icon-btn" title="suíte anon-ksu" aria-label="suíte anon-ksu">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg>
+      </button>
+      <button id="btn-refresh" class="icon-btn" title="recarregar" aria-label="recarregar">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.7-4M4 4v4h4M4 13a8 8 0 0 0 14.7 4M20 20v-4h-4"/></svg>
+      </button>
+      <button id="btn-close" class="icon-btn danger" title="fechar" aria-label="fechar">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </header>
+  <div id="ptr" aria-hidden="true">
+    <svg viewBox="0 0 36 36">
+      <circle class="ptr-ring" cx="18" cy="18" r="12"/>
+      <path class="ptr-arrow" d="M18 9.5v12m0 0l-4.6-4.6M18 21.5l4.6-4.6"/>
+    </svg>
+  </div>
+  <div id="modebar" class="hidden"></div>
+  <div id="editbar" class="editbar hidden"></div>
+  <main id="content"></main>
+  <footer id="statusbar"><span id="status">pronto</span><span id="stat-right"></span></footer>
+  <div id="adbar" class="hidden" aria-label="publicidade"></div>
+  <nav id="tabs">
+    <button data-tab="home" class="active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8z"/><path d="M9 21v-6h6v6"/></svg>
+      <span>início</span></button>
+    <button data-tab="tree" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="5" rx="1.5"/><rect x="14" y="15" width="6" height="5" rx="1.5"/><path d="M7 9v4a2 2 0 0 0 2 2h5"/></svg>
+      <span>árvore</span></button>
+    <button data-tab="view" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M3 9h18M8 4v5"/></svg>
+      <span>tela</span></button>
+    <button data-tab="activity" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg>
+      <span>atividade</span></button>
+    <button data-tab="object" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg>
+      <span>objeto</span></button>
+    <button data-tab="prefs" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 12h2M10 12h10M4 17h7M15 17h5"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="13" cy="17" r="2"/></svg>
+      <span>prefs</span></button>
+    <button data-tab="files" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <span>arquivos</span></button>
+    <button data-tab="sqlite" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg>
+      <span>sqlite</span></button>
+    <button data-tab="data" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M8 12h8M8 15h5"/></svg>
+      <span>dados</span></button>
+    <button data-tab="classes" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H7a2 2 0 0 0-2 2v3a3 3 0 0 1-2 3 3 3 0 0 1 2 3v3a2 2 0 0 0 2 2h2M15 4h2a2 2 0 0 1 2 2v3a3 3 0 0 0 2 3 3 3 0 0 0-2 3v3a2 2 0 0 1-2 2h-2"/></svg>
+      <span>classes</span></button>
+    <button data-tab="live" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg>
+      <span>live</span></button>
+    <button data-tab="mem" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>
+      <span>memória</span></button>
+    <button data-tab="apps" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg>
+      <span>apps</span></button>
+    <button data-tab="logs" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M7 9l3 3-3 3M13 15h4"/></svg>
+      <span>logs</span></button>
+    <button data-tab="system" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="3"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>
+      <span>sistema</span></button>
+    <button data-tab="hooks" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>
+      <span>hooks</span></button>
+    <button data-tab="mods">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.8 2.8-2-2 2.8-2.8z"/></svg>
+      <span>mods</span></button>
+    <button data-tab="funcs" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h9M17 17h3"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="15" cy="17" r="2"/></svg>
+      <span>funções</span></button>
+    <button data-tab="apk">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l8-4 8 4v10l-8 4-8-4V7zM4 7l8 4 8-4M12 11v10"/></svg>
+      <span>apk</span></button>
+    <button data-tab="termux" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9l3 3-3 3M12 15h5"/></svg>
+      <span>termux</span></button>
+    <button data-tab="build" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13 4l-2 16"/></svg>
+      <span>compilar</span></button>
+    <button data-tab="studio" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v7c0 3.6-3.4 6.4-8 7-4.6-.6-8-3.4-8-7V7l8-4z"/><path d="M9 10l3-1.6 3 1.6v3.2L12 15l-3-1.6V10z"/></svg>
+      <span>módulos</span></button>
+    <button data-tab="codeopt" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6M13.5 4l-3 16"/></svg>
+      <span>otimizar</span></button>
+    <button data-tab="ksu" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.2-3.2 7.4-8 9-4.8-1.6-8-4.8-8-9V6l8-3z"/><path d="M8.5 12l2.2 2.2L15.5 9.5"/></svg>
+      <span>anon-ksu</span></button>
+    <button data-tab="repos" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg>
+      <span>repos</span></button>
+    <button data-tab="wonder" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.7 4.6L18 9l-4.3 1.4L12 15l-1.7-4.6L6 9l4.3-1.4L12 3z"/><path d="M4 19h16M7 16.5c1.4.8 3.1.8 5 0s3.6-.8 5 0"/></svg>
+      <span>wonder</span></button>
+    <button data-tab="web" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 8h18M7 6.5h.01M10 6.5h.01"/><path d="M9 13l-2 2 2 2M15 13l2 2-2 2M13 12l-2 6"/></svg>
+      <span>webview</span></button>
+    <button data-tab="set" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="7" cy="18" r="2" fill="currentColor"/></svg>
+      <span>settings</span></button>
+    <button data-tab="kb" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2V5zM8 7h7M8 11h7M8 15h4"/></svg>
+      <span>kb</span></button>
+    <button data-tab="ai">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3zM19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16z"/></svg>
+      <span>ia</span></button>
+    <button data-tab="about" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>
+      <span>sobre</span></button>
+    <button data-tab="debug" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9a4 4 0 0 1 8 0v4a4 4 0 0 1-8 0V9z"/><path d="M4 12h4M16 12h4M5 8l3 1.5M19 8l-3 1.5M5 16l3-1.5M19 16l-3-1.5"/></svg>
+      <span>debug</span></button>
+  </nav>
+  <div id="toast" class="hidden"></div>
+  <div id="sheet-scrim" class="hidden"></div>
+  <div id="style-sheet" class="sheet hidden" role="dialog" aria-label="aparência">
+    <div class="sheet-grip"></div>
+    <div class="sheet-head"><b>Aparência</b><button id="sheet-close" class="sheet-done">Pronto</button></div>
+    <div class="sheet-group">
+      <div class="sheet-row"><span>Tema</span></div>
+      <div class="segmented" id="seg-theme">
+        <button data-theme="auto" class="on">Automático</button>
+        <button data-theme="light">Claro</button>
+        <button data-theme="dark">Escuro</button>
+      </div>
+    </div>
+    <div class="sheet-group">
+      <div class="sheet-row"><span>Preset de tema</span></div>
+      <div class="preset-grid" id="preset-grid"></div>
+    </div>
+    <div class="sheet-group">
+      <div class="sheet-row"><span>Cor de destaque</span></div>
+      <div class="swatches" id="accent-swatches">
+        <button data-accent="blue" style="--sw:#007AFF" title="azul" aria-label="azul"></button>
+        <button data-accent="purple" style="--sw:#AF52DE" title="roxo" aria-label="roxo"></button>
+        <button data-accent="pink" style="--sw:#FF2D55" title="rosa" aria-label="rosa"></button>
+        <button data-accent="green" style="--sw:#34C759" title="verde" aria-label="verde"></button>
+        <button data-accent="orange" style="--sw:#FF9500" title="laranja" aria-label="laranja"></button>
+        <button data-accent="graphite" style="--sw:#8E8E93" title="grafite" aria-label="grafite"></button>
+      </div>
+      <div class="sheet-row"><span>Cor personalizada</span>
+        <span class="color-row"><input type="color" id="accent-custom" value="#4CC9F0" aria-label="cor personalizada"><button id="accent-custom-clear">auto</button></span>
+      </div>
+    </div>
+    <div class="sheet-group">
+      <div class="sheet-row"><span>Fundo</span></div>
+      <div class="segmented" id="seg-bg">
+        <button data-bg="solid" class="on">Sólido</button>
+        <button data-bg="aurora">Aurora</button>
+        <button data-bg="grid">Grade</button>
+      </div>
+    </div>
+    <div class="sheet-group">
+      <div class="sheet-row"><span>Idioma</span>
+        <select id="sel-lang" style="background:transparent;color:inherit;border:0;font:inherit;text-align:right">
+          <option value="pt">Português</option><option value="en">English</option><option value="es">Español</option>
+        </select>
+      </div>
+    </div>
+    <div class="sheet-group">
+      <div class="sheet-row"><span>Vidro fosco</span><label class="ios-switch"><input type="checkbox" id="opt-glass" checked><span></span></label></div>
+      <div class="sheet-row"><span>Toque háptico</span><label class="ios-switch"><input type="checkbox" id="opt-haptic" checked><span></span></label></div>
+      <div class="sheet-row"><span>Modo compacto</span><label class="ios-switch"><input type="checkbox" id="opt-compact"><span></span></label></div>
+    </div>
+    <div class="sheet-foot">ANON Flex · tema iOS</div>
+  </div>
+</div>
+<script>/*__JS__*/</script>
+</body>
+</html>
