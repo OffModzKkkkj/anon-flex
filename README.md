@@ -2,12 +2,12 @@
 
 App Android em português com UI WebView e módulo Xposed/LSPosed: mods e hooks (JSON/JS),
 barra de vidro no Instagram (InstaGlass portado), repositórios de módulos (KernelSU, LSPosed
-e o catálogo próprio), análise de APK, terminal e banner de anúncios.
+e o catálogo de módulos próprio), análise de APK, terminal e banner de anúncios.
 
 - Site oficial / download: https://anonflex.surge.sh/ (https://anonflex.surge.sh/app.html)
 - Release com APK assinado: https://github.com/OffModzKkkkj/anon-flex/releases
 - Módulo KernelSU (pacote da casa, inclui o pack de ferramentas): https://github.com/OffModzKkkkj/anon-ksu
-- Catálogo de mods do app: https://anonflex.surge.sh/mods.json
+- Catálogo de módulos (app, módulos e mods): https://anonflex.surge.sh/mods.html (JSON: https://anonflex.surge.sh/mods.json)
 
 ## Instalar
 
